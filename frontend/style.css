@@ -1,0 +1,48 @@
+body {
+    background: rgb(214, 247, 255);
+}
+
+.horizontal {
+    display:grid;
+    text-align: center;
+    grid-template-columns: 1fr 3fr 1fr;
+}
+
+header h1 {
+    grid-column: 2;
+}
+header div {
+    grid-column: 3;
+}
+
+th, td {
+    border: 1px solid rgb(160, 160, 160);
+    padding: 8px 10px;
+    text-align: center
+}
+
+thead tr {
+    background-color: rgb(83, 83, 83);
+    color: white;
+}
+
+td {
+    background-color: rgb(236, 218, 189);
+    color: rgb(44, 44, 44);
+}
+
+
+tbody th {
+    background-color: rgb(208, 186, 151);
+    color: rgb(44, 44, 44);
+}
+
+table {
+    border-collapse: collapse;
+}
+
+.table-and-button {
+    width: fit-content;
+    margin: 20px auto 10px;
+}
+

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset = "UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet">
+    <title>Discord bot</title>
+</head>
+<body>
+    <header class="horizontal">
+        <h1>dashboard</h1>
+        <div>
+            <h2>bot status</h2>
+            <span>online</span>
+        </div>
+    </header>
+    <div class="table-and-button">
+        <h2>Todo list</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">task</th>
+                    <th scope="col">due date</th>
+                    <th scope="col">completion</th>
+                    <th scope="col">delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">eat eggs</th>
+                    <td>2026-12-23</td>
+                    <td>
+                        <input aria-label="mark eat eggs as completed" type="checkbox"/>
+                    </td>
+                    <td><button aria-label="delete task eat eggs">delete</button></td>
+                </tr>
+                <tr>
+                    <th scope="row">play dream league</th>
+                    <td>2026-12-24</td>
+                    <td>
+                        <input aria-label="mark play dream league as completed" type="checkbox"/>
+                    </td>
+                    <td><button aria-label="delete task play dream league">delete</button></td>
+                </tr>
+                <tr>
+                    <th scope="row">play soccer</th>
+                    <td></td>
+                    <td>
+                        <input aria-label="mark play soccer as completed" type="checkbox"/>
+                    </td>
+                    <td><button aria-label="delete task play soccer">delete</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <button>add</button>
+    </div>
+</body>
+</html>
