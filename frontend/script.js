@@ -1,12 +1,6 @@
 "use strict";
 
 
-
-
-const docList = document.querySelector(".todo-list")
-
-
-
 let status = "offline";
 
 
@@ -26,12 +20,18 @@ const task2 = {
 
 const task3 = {
     taskUUID: "9eee439wd-3eeeen444333-eeeedu48hdnwm2",
-    taskName: "play soccer",
+    taskName: "hack jacobs computer",
+    dueDate: null,
+    completionStatus: true
+}
+const task4 = {
+    taskUUID: "9eee4erofije-efjevn-efrnejfnewm2",
+    taskName: "alarm notes",
     dueDate: null,
     completionStatus: true
 }
 
-const todoList = [task1, task2, task3]
+const todoList = [task1, task2, task3, task4]
 
 function displayTodoList() {
     const newTodoItem = document.querySelector(".todo-list-body");
@@ -46,10 +46,9 @@ function displayTodoList() {
         const newTd3 = document.createElement('td')
         const newTd4 = document.createElement('td')
 
-        // set the text
-        newTd.setAttribute("class", "row")
+        // set the screen reader attribute
+        newTd.setAttribute("scope", "row")
 
-        console.log(newTd)
 
         newTd.textContent = todo.taskName
         newTd2.textContent = todo.dueDate
@@ -60,9 +59,13 @@ function displayTodoList() {
         newTd3.appendChild(newInputCheckbox)
         newInputCheckbox.checked = todo.completionStatus
 
+        console.log(newInputCheckbox.type)
+        console.log(newInputCheckbox.getAttribute("type"))
+
         // the delete button
         const newInputDelete = document.createElement('button')
-        newInputDelete.setAttribute("onclick", "delete")
+        newInputDelete.setAttribute("onclick", "...")
+        newInputDelete.textContent = "delete"
         newTd4.appendChild(newInputDelete)
 
         

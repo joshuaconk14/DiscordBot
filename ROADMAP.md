@@ -24,19 +24,19 @@ The thing that ties all three together is the **data shape**: what each piece of
 
 Plain HTML, CSS and JavaScript first, with no framework. Then the same thing in Svelte.
 
-- [X] **D0. Plan on paper.** Pick one or two things the dashboard shows (for example: bot online/offline, how often each command was used, the todo list). Write the data shape for each, with field names and an example value. Sketch the page.
+- [x] **D0. Plan on paper.** Pick one or two things the dashboard shows (for example: bot online/offline, how often each command was used, the todo list). Write the data shape for each, with field names and an example value. Sketch the page.
   *Learn:* planning before coding, data shapes, the "contract" between frontend and backend.
 
-- [X] **D1. A static page.** HTML and CSS only, with one example item typed straight into the HTML. No JavaScript yet.
+- [x] **D1. A static page.** HTML and CSS only, with one example item typed straight into the HTML. No JavaScript yet.
   *Learn:* semantic HTML, the box model, flexbox and grid layout.
 
-- [ ] **D2. Render from a JS array.** Move the fake data into an array in `script.js` and build the page's elements from it.
+- [x] **D2. Render from a JS array.** Move the fake data into an array in `script.js` and build the page's elements from it.
   *Learn:* selecting and creating DOM elements, looping over data, `textContent` vs `innerHTML` (and why `innerHTML` with user data is risky).
 
 - [ ] **D3. Make it interactive.** For example: add, remove or check off a todo, or filter the command list. Change the data first, then redraw the page from the data.
   *Learn:* events, event delegation, state, keeping the screen in sync with the data.
 
-- [ ] **D4. Load the fake data with `fetch`.** Move it into a `.json` file and load it. Show a "Loading…" message while waiting and an error message if it fails.
+- [ ] **D4. Load the fake data with** `fetch`**.** Move it into a `.json` file and load it. Show a "Loading…" message while waiting and an error message if it fails.
   *Learn:* `fetch`, promises, async/await, loading and error states, why `fetch` doesn't work when I open the HTML file directly (I need a small local server).
 
 - [ ] **D5. Remember changes after a refresh** with `localStorage`.
@@ -79,16 +79,16 @@ The library (discord.js) handles that plumbing. I write the "when X happens, do 
 - [ ] **1. Get the bot online.** It shows as "online" in the test server and does nothing else.
   *Learn:* installing a library, logging in, the Gateway connection, the "ready" event.
 
-- [ ] **2. `/ping` → "pong".**
+- [ ] **2.** `/ping` **→ "pong".**
   *Learn:* registering slash commands (a separate step from handling them), listening for an interaction event, replying.
 
-- [ ] **3. A command with input, like `/echo text:hello`.**
+- [ ] **3. A command with input, like** `/echo text:hello`**.**
   *Learn:* command options, reading what the user typed, validating input.
 
-- [ ] **4. A command that uses the user's info, like `/hello` → "Hi, <name>!"**
+- [ ] **4. A command that uses the user's info, like** `/hello` **→ "Hi, !"**
   *Learn:* the interaction object, reading docs to find which properties exist.
 
-- [ ] **5. Keep data in memory, like `/todo add` and `/todo list`.** Use the same data shape as the dashboard.
+- [ ] **5. Keep data in memory, like** `/todo add` **and** `/todo list`**.** Use the same data shape as the dashboard.
   *Learn:* subcommands, why data disappears when the bot restarts.
 
 - [ ] **6. Save that data so it survives a restart.** First to a JSON file, later to a real database (SQLite is a good first one).
@@ -115,12 +115,14 @@ The library (discord.js) handles that plumbing. I write the "when X happens, do 
 ## Things that trip beginners up
 
 **Frontend**
-- **`fetch` fails when I double-click the HTML file.** Browsers block it on `file://` pages. Run a small local server instead.
+
+- `fetch` **fails when I double-click the HTML file.** Browsers block it on `file://` pages. Run a small local server instead.
 - **Changing the data but not the page.** In plain JS, the page doesn't update by itself. I have to redraw it. (Svelte does this for me, which is the main thing it's for.)
-- **Putting user text into `innerHTML`.** That lets someone inject their own HTML or scripts. Use `textContent` for text.
+- **Putting user text into** `innerHTML`**.** That lets someone inject their own HTML or scripts. Use `textContent` for text.
 - **Old Svelte tutorials.** Svelte 5 uses runes (`$state`, `$props`). Posts using `export let` and `$:` are Svelte 4.
 
 **Bot**
+
 - **Developer Portal setup.** It's all clicking, no code, but there are a lot of screens.
 - **Intents.** I have to tell Discord which events I want. Reading normal message text is a "privileged" intent I'd turn on by hand. Slash commands avoid that, which is one reason to start with them.
 - **Commands not showing up.** Discord has to be told the commands exist (registered) before they appear.
@@ -147,6 +149,7 @@ D0–D7 only happen once. After that, every new feature goes into the SvelteKit 
 ## Ideas after Part 3
 
 Pick whichever sounds fun:
+
 - A job application tracker: `/job add`, `/job status`, and a dashboard page with a status for each job (saved → applied → interview → offer/rejected), later shown as a kanban board
 - Pulling new job listings from a public job API (like Greenhouse, Lever, Adzuna or Remotive) every few hours, skipping ones already seen and posting new matches in a channel. Use an API, not scraping: many job sites ban scraping, and it breaks whenever a site changes its HTML.
 - A reminder command (`/remind 10m stretch`), which teaches timers and what happens to them on restart
